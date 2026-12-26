@@ -1,3 +1,8 @@
+const GITHUB_USERNAME = "bijaykumaryadav5525";
+const LINKEDIN_PROFILE_URL = "https://www.linkedin.com/in/bijaykumaryadav/";
+const GITHUB_REPOSITORIES_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`;
+const linkedinPosts = Object.freeze({});
+
 const NAV_LINKS = [
   ["About", "#about"],
   ["Skills", "#skills"],
@@ -38,54 +43,6 @@ const SKILL_GROUPS = [
     title: "Security Home Labs",
     icon: "fa-flask",
     tags: ["Wireshark", "Packet Tracer", "VirtualBox", "Kali Linux"],
-  },
-];
-
-const PROJECTS = [
-  {
-    title: "Gym Management System",
-    icon: "fa-dumbbell",
-    category: "Application",
-    color: "#0e9c88",
-    tech: "Java · Swing · OOP",
-    description: "A desktop application for member registration, payment tracking, and attendance management.",
-    link: "https://github.com/bijaykumaryadav5525/Gym-management-system-java",
-  },
-  {
-    title: "WeCare Beauty Store Inventory",
-    icon: "fa-store",
-    category: "Inventory",
-    color: "#d77d45",
-    tech: "Python · File I/O",
-    description: "An inventory tool with invoice generation, price markups, and a buy-three-get-one offer.",
-    link: "https://github.com/bijaykumaryadav5525/WeCare-Beauty-Store-Inventory-Python-File-I-O-",
-  },
-  {
-    title: "E-Commerce Website",
-    icon: "fa-cart-shopping",
-    category: "Web development",
-    color: "#6f70c8",
-    tech: "HTML · CSS · JavaScript",
-    description: "A web development project with a product catalog, shopping cart, and authentication demo.",
-    link: "https://github.com/bijaykumaryadav5525/E-Commerce-Website-Web-Development-",
-  },
-  {
-    title: "SQL Injection Detection",
-    icon: "fa-database",
-    category: "Security lab",
-    color: "#c69235",
-    tech: "Python · Security lab",
-    description: "An educational security lab for learning about injection vulnerabilities and detection.",
-    link: "https://github.com/bijaykumaryadav5525/sql-injection-project-",
-  },
-  {
-    title: "Radar Launcher (IoT)",
-    icon: "fa-microchip",
-    category: "IoT experiment",
-    color: "#627f9b",
-    tech: "Arduino · Embedded C++",
-    description: "A sensor-and-servo Arduino experiment demonstrating radar-style object detection and movement.",
-    link: "https://github.com/bijaykumaryadav5525/arduino-radar-missile-launcher",
   },
 ];
 
@@ -182,17 +139,6 @@ const BLOG_POSTS = [
   },
 ];
 
-const CERTIFICATIONS = [
-  ["AWS Cloud Architecting", "AWS Academy"],
-  ["AWS Cloud Foundations", "AWS Academy"],
-  ["IT Security Foundations: Network Security", "LinkedIn Learning"],
-  ["Firewall Administration Essential Training", "LinkedIn Learning"],
-  ["SIEM for Log Management", "Islington College"],
-  ["IS Audit", "Islington College"],
-  ["Networking Basics", "Cisco Networking Academy"],
-  ["Introduction to Cybersecurity", "Cisco Networking Academy"],
-];
-
 const EDUCATION = [
   {
     image: "assets/images/islington.jpg",
@@ -221,8 +167,8 @@ const EDUCATION = [
 ];
 
 const SOCIAL_LINKS = [
-  ["fa-github", "https://github.com/bijaykumaryadav5525", "GitHub"],
-  ["fa-linkedin-in", "https://www.linkedin.com/in/bijay-kumar-yadav-6a2b3b369/", "LinkedIn"],
+  ["fa-github", `https://github.com/${GITHUB_USERNAME}`, "GitHub"],
+  ["fa-linkedin-in", LINKEDIN_PROFILE_URL, "LinkedIn"],
   ["fa-medium", "https://medium.com/@bjxyz98", "Medium"],
   ["fa-facebook-f", "https://www.facebook.com/bijay.yadav.57459", "Facebook"],
   ["fa-instagram", "https://www.instagram.com/bijayyadav413/", "Instagram"],
@@ -271,22 +217,86 @@ function renderSkills() {
     </article>`).join("");
 }
 
-function renderProjects() {
-  document.getElementById("projects-list").innerHTML = PROJECTS.map((project, index) => `
+function formatRepositoryTitle(name) {
+  return name
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/[-_]+/g, " ")
+    .trim()
+    .split(/\s+/)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
+function renderProjectCard(repo, index) {
+  if (!repo || typeof repo.name !== "string" || typeof repo.html_url !== "string") {
+    throw new TypeError("A GitHub repository is missing its name or URL.");
+  }
+
+  const githubUrl = new URL(repo.html_url);
+  if (githubUrl.protocol !== "https:" || githubUrl.hostname !== "github.com") {
+    throw new TypeError(`Unexpected GitHub repository URL for ${repo.name}.`);
+  }
+
+  const title = formatRepositoryTitle(repo.name);
+  const description = typeof repo.description === "string" && repo.description.trim()
+    ? repo.description
+    : "No description provided by this repository.";
+  const language = typeof repo.language === "string" ? repo.language : "Language not specified";
+  const topics = Array.isArray(repo.topics) ? repo.topics.filter((topic) => typeof topic === "string") : [];
+  const linkedinUrl = linkedinPosts[repo.name] || LINKEDIN_PROFILE_URL;
+
+  return `
     <article class="glass-card project-card${index === 0 ? " project-card-featured" : ""}">
-      <div class="project-showcase" style="--project-color: ${project.color}">
-        <span class="project-category">${index === 0 ? "Featured project" : escapeHTML(project.category)}</span>
-        <i class="fa-solid ${project.icon} project-icon" aria-hidden="true"></i>
+      <div class="project-showcase">
+        <span class="project-category">${index === 0 ? "Featured repository" : "GitHub repository"}</span>
+        <i class="fa-brands fa-github project-icon" aria-hidden="true"></i>
       </div>
       <div class="project-copy">
-        <span class="project-tech">${escapeHTML(project.tech)}</span>
-        <h3>${escapeHTML(project.title)}</h3>
-        <p>${escapeHTML(project.description)}</p>
-        <a class="project-link" href="${escapeHTML(project.link)}" ${externalLinkAttributes}>
-          View project <span aria-hidden="true">↗</span>
-        </a>
+        <span class="project-tech">${escapeHTML(language)}</span>
+        <h3>${escapeHTML(title)}</h3>
+        <p>${escapeHTML(description)}</p>
+        ${topics.length
+          ? `<div class="tags project-topics">${renderTags(topics)}</div>`
+          : `<div class="project-topics-empty">No topics listed</div>`}
+        <div class="project-links">
+          <a class="project-link" href="${escapeHTML(githubUrl.href)}" ${externalLinkAttributes}>GitHub Repo <span aria-hidden="true">↗</span></a>
+          <a class="project-link" href="${escapeHTML(linkedinUrl)}" ${externalLinkAttributes}>LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-    </article>`).join("");
+    </article>`;
+}
+
+async function loadGitHubProjects() {
+  const target = document.getElementById("projects-list");
+  target.innerHTML = '<p class="project-state" role="status">Loading public GitHub repositories…</p>';
+
+  try {
+    const response = await fetch(GITHUB_REPOSITORIES_URL, {
+      headers: { Accept: "application/vnd.github+json" },
+    });
+    if (!response.ok) {
+      throw new Error(`GitHub returned HTTP ${response.status}.`);
+    }
+
+    const repositories = await response.json();
+    if (!Array.isArray(repositories)) {
+      throw new TypeError("GitHub returned an invalid repository list.");
+    }
+    if (repositories.length === 0) {
+      target.innerHTML = '<p class="project-state" role="status">No public GitHub repositories were found.</p>';
+      return;
+    }
+
+    target.innerHTML = repositories.map(renderProjectCard).join("");
+  } catch (error) {
+    console.error("Unable to load GitHub repositories:", error);
+    target.innerHTML = `
+      <div class="project-state project-state-error" role="alert">
+        <p>GitHub projects could not be loaded. Check your connection and try again.</p>
+        <button class="project-retry" type="button">Retry</button>
+      </div>`;
+    target.querySelector(".project-retry").addEventListener("click", loadGitHubProjects);
+  }
 }
 
 function renderCaseStudies() {
@@ -330,14 +340,69 @@ function renderBlogPosts() {
     </article>`).join("");
 }
 
-function renderCertifications() {
-  const profileLink = "https://www.linkedin.com/in/bijay-kumar-yadav-6a2b3b369/";
-  document.getElementById("cert-list").innerHTML = CERTIFICATIONS.map(([name, organization]) => `
-    <a class="glass-card cert-card" href="${profileLink}" ${externalLinkAttributes}>
-      <span class="issuer-badge">${escapeHTML(organization)}</span>
-      <strong>${escapeHTML(name)}</strong>
-      <span class="cert-view">View <span aria-hidden="true">↗</span></span>
-    </a>`).join("");
+function validateCertificates(certificates) {
+  if (!Array.isArray(certificates)) {
+    throw new TypeError("Certificate data must be a JSON array.");
+  }
+
+  certificates.forEach((certificate, index) => {
+    if (!certificate || ["title", "issuer", "date", "credentialUrl", "linkedinUrl"]
+      .some((key) => typeof certificate[key] !== "string")) {
+      throw new TypeError(`Certificate ${index + 1} is missing a required string field.`);
+    }
+    if (certificate.credentialUrl && !certificate.credentialUrl.startsWith("https://")) {
+      throw new TypeError(`Certificate ${index + 1} has an invalid credential URL.`);
+    }
+    if (certificate.linkedinUrl && !certificate.linkedinUrl.startsWith("https://")) {
+      throw new TypeError(`Certificate ${index + 1} has an invalid LinkedIn URL.`);
+    }
+  });
+}
+
+function renderCertificate(certificate) {
+  const verifyLink = certificate.credentialUrl
+    ? `<a class="cert-action" href="${escapeHTML(certificate.credentialUrl)}" ${externalLinkAttributes}>Verify ↗</a>`
+    : '<span class="cert-action cert-action-disabled" aria-disabled="true" title="Credential URL not provided">Verify ↗</span>';
+  const linkedinUrl = certificate.linkedinUrl || LINKEDIN_PROFILE_URL;
+
+  return `
+    <article class="glass-card cert-card">
+      <span class="issuer-badge">${escapeHTML(certificate.issuer)}</span>
+      <strong>${escapeHTML(certificate.title)}</strong>
+      <span class="cert-date">${escapeHTML(certificate.date || "Date not provided")}</span>
+      <div class="cert-actions">
+        ${verifyLink}
+        <a class="cert-action" href="${escapeHTML(linkedinUrl)}" ${externalLinkAttributes}>LinkedIn ↗</a>
+      </div>
+    </article>`;
+}
+
+async function loadCertifications() {
+  const target = document.getElementById("cert-list");
+  target.innerHTML = '<p class="certificate-state" role="status">Loading certificates…</p>';
+
+  try {
+    const response = await fetch("certificates.json", { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(`Certificate data returned HTTP ${response.status}.`);
+    }
+
+    const certificates = await response.json();
+    validateCertificates(certificates);
+    if (certificates.length === 0) {
+      target.innerHTML = '<p class="certificate-state" role="status">No certificates were found.</p>';
+      return;
+    }
+    target.innerHTML = certificates.map(renderCertificate).join("");
+  } catch (error) {
+    console.error("Unable to load certificates:", error);
+    target.innerHTML = `
+      <div class="certificate-state certificate-state-error" role="alert">
+        <p>Certificates could not be loaded. Check certificates.json and try again.</p>
+        <button class="certificate-retry" type="button">Retry</button>
+      </div>`;
+    target.querySelector(".certificate-retry").addEventListener("click", loadCertifications);
+  }
 }
 
 function renderEducation() {
@@ -352,10 +417,13 @@ function renderEducation() {
 }
 
 function renderSocialLinks() {
-  document.getElementById("social-links").innerHTML = SOCIAL_LINKS.map(([icon, href, label]) => `
-    <a href="${escapeHTML(href)}" ${externalLinkAttributes} aria-label="${escapeHTML(label)}">
+  const renderLinks = (links, className) => links.map(([icon, href, label]) => `
+    <a class="${escapeHTML(className)}" href="${escapeHTML(href)}" ${externalLinkAttributes} aria-label="${escapeHTML(label)}">
       <i class="fa-brands ${icon}" aria-hidden="true"></i>
     </a>`).join("");
+
+  document.getElementById("nav-social-links").innerHTML = renderLinks(SOCIAL_LINKS.slice(0, 2), "nav-social-link");
+  document.getElementById("social-links").innerHTML = renderLinks(SOCIAL_LINKS, "social-link");
 }
 
 function renderPortfolio() {
@@ -369,11 +437,11 @@ function renderPortfolio() {
   renderSectionHeader("education-header", "fa-graduation-cap", "Academic path", "Education", "", "The studies that support my interest in networks and security.");
 
   renderSkills();
-  renderProjects();
+  loadGitHubProjects();
   renderCaseStudies();
   renderExperience();
   renderBlogPosts();
-  renderCertifications();
+  loadCertifications();
   renderEducation();
   renderSocialLinks();
 }

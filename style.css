@@ -208,6 +208,31 @@ button {
   gap: 8px;
 }
 
+.nav-socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 14px;
+}
+
+.nav-social-link {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 7px;
+  color: #dbe4ee;
+  font-size: 14px;
+  transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.nav-social-link:hover {
+  transform: translateY(-2px);
+  border-color: #2dd4bf;
+  color: #2dd4bf;
+}
+
 .nav-cv,
 .quiz-link {
   display: inline-flex;
@@ -766,6 +791,10 @@ button {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.projects-grid > .project-card:last-child:nth-child(even) {
+  grid-column: 1 / -1;
+}
+
 .project-showcase {
   display: flex;
   min-height: 46px;
@@ -860,18 +889,41 @@ button {
   font-size: 1.15rem;
 }
 
+.project-topics {
+  margin-bottom: 14px;
+}
+
+.project-topics-empty {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
 .project-link {
   display: inline-flex;
+  min-height: 34px;
   align-items: center;
   gap: 9px;
-  margin-top: auto;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fff;
   color: var(--accent);
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 700;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
 }
 
 .project-link:hover {
-  color: var(--ink);
+  border-color: var(--accent);
+  background: var(--accent-pale);
 }
 
 .case-card {
@@ -989,18 +1041,15 @@ button {
 }
 
 .cert-card {
-  display: grid;
-  min-height: 120px;
-  grid-template-columns: 1fr auto;
-  grid-template-rows: auto 1fr;
-  align-items: start;
-  gap: 8px 12px;
+  display: flex;
+  min-height: 164px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
   padding: 18px 22px;
 }
 
 .cert-card strong {
-  grid-row: 2;
-  grid-column: 1;
   color: var(--ink);
   font-size: 16px;
   font-weight: 700;
@@ -1008,9 +1057,6 @@ button {
 }
 
 .issuer-badge {
-  grid-row: 1;
-  grid-column: 1;
-  justify-self: start;
   padding: 4px 8px;
   border-radius: 999px;
   background: var(--accent-pale);
@@ -1019,22 +1065,81 @@ button {
   font-weight: 600;
 }
 
-.cert-view {
-  grid-column: 2;
-  grid-row: 1 / span 2;
+.cert-date {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.cert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.cert-action {
   display: inline-flex;
-  align-self: center;
+  min-height: 32px;
   align-items: center;
   gap: 6px;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fff;
   color: var(--accent);
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
-  transition: color 180ms ease, transform 180ms ease;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
 }
 
-.cert-card:hover .cert-view {
-  transform: translate(2px, -2px);
+.cert-action:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+  background: var(--accent-pale);
+}
+
+.cert-action-disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.project-state,
+.certificate-state {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink-soft);
+}
+
+.project-state-error,
+.certificate-state-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.project-state-error p,
+.certificate-state-error p {
+  margin: 0;
+}
+
+.project-retry,
+.certificate-retry {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  background: var(--accent-pale);
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .education-card {
@@ -1230,6 +1335,11 @@ footer {
   .menu-toggle {
     display: grid;
     place-items: center;
+    margin-left: 12px;
+  }
+
+  .nav-socials {
+    margin-left: auto;
   }
 
   .mobile-nav.open {
@@ -1492,6 +1602,12 @@ footer {
 
   .footer-intro {
     grid-column: auto;
+  }
+
+  .project-state-error,
+  .certificate-state-error {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .copyright {
