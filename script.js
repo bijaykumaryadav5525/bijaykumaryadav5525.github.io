@@ -2,10 +2,10 @@ const NAV_LINKS = [
   ["About", "#about"],
   ["Skills", "#skills"],
   ["Projects", "#projects"],
-  ["Case studies", "#case-studies"],
+  ["Certificates", "#certifications"],
   ["Experience", "#experience"],
   ["Writing", "#blog"],
-  ["Education", "#education"],
+  ["Contact", "#contact"],
 ];
 
 const SKILL_GROUPS = [
@@ -34,12 +34,18 @@ const SKILL_GROUPS = [
     icon: "fa-server",
     tags: ["Active Directory", "Windows Server", "Access control", "Permissions", "Remote access", "System support"],
   },
+  {
+    title: "Security labs & home lab",
+    icon: "fa-flask",
+    tags: ["VirtualBox", "Packet Tracer", "Wireshark", "Linux hardening", "Lab documentation"],
+  },
 ];
 
 const PROJECTS = [
   {
     title: "Gym Management System",
     icon: "fa-dumbbell",
+    category: "Application",
     color: "#0e9c88",
     tech: "Java · Swing · OOP",
     description: "A desktop application for member registration, payment tracking, and attendance management.",
@@ -48,6 +54,7 @@ const PROJECTS = [
   {
     title: "WeCare Beauty Store Inventory",
     icon: "fa-store",
+    category: "Inventory",
     color: "#d77d45",
     tech: "Python · File I/O",
     description: "An inventory tool with invoice generation, price markups, and a buy-three-get-one offer.",
@@ -56,6 +63,7 @@ const PROJECTS = [
   {
     title: "E-Commerce Website",
     icon: "fa-cart-shopping",
+    category: "Web development",
     color: "#6f70c8",
     tech: "HTML · CSS · JavaScript",
     description: "A web development project with a product catalog, shopping cart, and authentication demo.",
@@ -64,6 +72,7 @@ const PROJECTS = [
   {
     title: "SQL Injection Detection",
     icon: "fa-database",
+    category: "Security lab",
     color: "#c69235",
     tech: "Python · Security lab",
     description: "An educational security lab for learning about injection vulnerabilities and detection.",
@@ -72,6 +81,7 @@ const PROJECTS = [
   {
     title: "Radar Launcher (IoT)",
     icon: "fa-microchip",
+    category: "IoT experiment",
     color: "#627f9b",
     tech: "Arduino · Embedded C++",
     description: "A sensor-and-servo Arduino experiment demonstrating radar-style object detection and movement.",
@@ -181,9 +191,6 @@ const CERTIFICATIONS = [
   ["IS Audit", "Islington College"],
   ["Networking Basics", "Cisco Networking Academy"],
   ["Introduction to Cybersecurity", "Cisco Networking Academy"],
-  ["Kali Linux Complete Master Class", "Cyber Mind Space"],
-  ["Cybersecurity Foundations", "LinkedIn Learning"],
-  ["Java Object-Oriented Programming", "LinkedIn Learning"],
 ];
 
 const EDUCATION = [
@@ -249,7 +256,8 @@ function renderNavigation() {
   document.getElementById("mobile-links").innerHTML = links;
   document.getElementById("footer-links").innerHTML = [
     ...NAV_LINKS,
-    ["Certifications", "#certifications"],
+    ["Case studies", "#case-studies"],
+    ["Education", "#education"],
   ]
     .map(([label, href]) => `<li><a href="${escapeHTML(href)}">${escapeHTML(label)}</a></li>`)
     .join("");
@@ -264,17 +272,20 @@ function renderSkills() {
 }
 
 function renderProjects() {
-  document.getElementById("projects-list").innerHTML = PROJECTS.map((project) => `
-    <article class="glass-card project-card">
-      <div class="project-icon" style="color: ${project.color}">
-        <i class="fa-solid ${project.icon}" aria-hidden="true"></i>
+  document.getElementById("projects-list").innerHTML = PROJECTS.map((project, index) => `
+    <article class="glass-card project-card${index === 0 ? " project-card-featured" : ""}">
+      <div class="project-showcase" style="--project-color: ${project.color}">
+        <span class="project-category">${index === 0 ? "Featured project" : escapeHTML(project.category)}</span>
+        <i class="fa-solid ${project.icon} project-icon" aria-hidden="true"></i>
       </div>
-      <h3>${escapeHTML(project.title)}</h3>
-      <div class="project-tech">${escapeHTML(project.tech)}</div>
-      <p>${escapeHTML(project.description)}</p>
-      <a class="small-button" href="${escapeHTML(project.link)}" ${externalLinkAttributes}>
-        View project <i class="fa-brands fa-github" aria-hidden="true"></i>
-      </a>
+      <div class="project-copy">
+        <span class="project-tech">${escapeHTML(project.tech)}</span>
+        <h3>${escapeHTML(project.title)}</h3>
+        <p>${escapeHTML(project.description)}</p>
+        <a class="project-link" href="${escapeHTML(project.link)}" ${externalLinkAttributes}>
+          View project <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </a>
+      </div>
     </article>`).join("");
 }
 
@@ -323,8 +334,9 @@ function renderCertifications() {
   const profileLink = "https://www.linkedin.com/in/bijay-kumar-yadav-6a2b3b369/";
   document.getElementById("cert-list").innerHTML = CERTIFICATIONS.map(([name, organization]) => `
     <a class="glass-card cert-card" href="${profileLink}" ${externalLinkAttributes}>
-      <span><strong>${escapeHTML(name)}</strong><small>${escapeHTML(organization)}</small></span>
-      <span class="year">View</span>
+      <span class="issuer-badge">${escapeHTML(organization)}</span>
+      <strong>${escapeHTML(name)}</strong>
+      <i class="fa-solid fa-arrow-up-right-from-square cert-link-icon" aria-hidden="true"></i>
     </a>`).join("");
 }
 
