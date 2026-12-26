@@ -44,6 +44,11 @@ const SKILL_GROUPS = [
     icon: "fa-flask",
     tags: ["Wireshark", "Packet Tracer", "VirtualBox", "Kali Linux"],
   },
+  {
+    title: "AI & Machine Learning",
+    icon: "fa-brain",
+    tags: ["Machine learning", "Python", "scikit-learn", "NumPy", "pandas", "NLP", "Classification", "Model evaluation", "Streamlit"],
+  },
 ];
 
 const CASE_STUDIES = [
@@ -252,12 +257,21 @@ function renderProjectCard(repo, index) {
     : "No description provided by this repository.";
   const language = typeof repo.language === "string" ? repo.language : "Language not specified";
   const topics = Array.isArray(repo.topics) ? repo.topics.filter((topic) => typeof topic === "string") : [];
+  const hasAiMlTopic = topics.some((topic) => ["ai", "artificial-intelligence", "deep-learning", "machine-learning"]
+    .includes(topic.toLowerCase()));
+  const isAiMlProject = hasAiMlTopic && (
+    language === "Jupyter Notebook"
+    || /\b(classifier|classification|prediction|predictor|model|detector)\b/i.test(`${title} ${description}`)
+  );
+  const category = isAiMlProject
+    ? `${index === 0 ? "Featured " : ""}AI & ML project`
+    : index === 0 ? "Featured repository" : "GitHub repository";
   const linkedinUrl = linkedinPosts[repo.name] || LINKEDIN_PROFILE_URL;
 
   return `
     <article class="glass-card project-card${index === 0 ? " project-card-featured" : ""}">
       <div class="project-showcase">
-        <span class="project-category">${index === 0 ? "Featured repository" : "GitHub repository"}</span>
+        <span class="project-category">${escapeHTML(category)}</span>
         <i class="fa-brands fa-github project-icon" aria-hidden="true"></i>
       </div>
       <div class="project-copy">

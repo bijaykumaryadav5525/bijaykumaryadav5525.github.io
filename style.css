@@ -707,6 +707,10 @@ button {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.skills-grid > .skill-card:last-child {
+  grid-column: 1 / -1;
+}
+
 .two-col {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
