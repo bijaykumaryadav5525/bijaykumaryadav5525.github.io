@@ -461,6 +461,8 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: center 28%;
+  transform: scale(1.56);
+  transform-origin: center 36%;
 }
 
 .portrait-index,
@@ -556,13 +558,21 @@ button {
   content: "";
 }
 
-.about-photo img {
-  width: 100%;
+.about-photo-frame {
   aspect-ratio: 0.96;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 20px;
+  background: var(--night);
+}
+
+.about-photo img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center;
+  transform: scale(1.56);
+  transform-origin: center 36%;
 }
 
 .about-photo-label {
