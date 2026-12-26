@@ -35,9 +35,9 @@ const SKILL_GROUPS = [
     tags: ["Active Directory", "Windows Server", "Access control", "Permissions", "Remote access", "System support"],
   },
   {
-    title: "Security labs & home lab",
+    title: "Security Home Labs",
     icon: "fa-flask",
-    tags: ["VirtualBox", "Packet Tracer", "Wireshark", "Linux hardening", "Lab documentation"],
+    tags: ["Wireshark", "Packet Tracer", "VirtualBox", "Kali Linux"],
   },
 ];
 
@@ -283,7 +283,7 @@ function renderProjects() {
         <h3>${escapeHTML(project.title)}</h3>
         <p>${escapeHTML(project.description)}</p>
         <a class="project-link" href="${escapeHTML(project.link)}" ${externalLinkAttributes}>
-          View project <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          View project <span aria-hidden="true">↗</span>
         </a>
       </div>
     </article>`).join("");
@@ -336,7 +336,7 @@ function renderCertifications() {
     <a class="glass-card cert-card" href="${profileLink}" ${externalLinkAttributes}>
       <span class="issuer-badge">${escapeHTML(organization)}</span>
       <strong>${escapeHTML(name)}</strong>
-      <i class="fa-solid fa-arrow-up-right-from-square cert-link-icon" aria-hidden="true"></i>
+      <span class="cert-view">View <span aria-hidden="true">↗</span></span>
     </a>`).join("");
 }
 
