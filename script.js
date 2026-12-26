@@ -93,6 +93,15 @@ const EXPERIENCE = {
 
 const BLOG_POSTS = [
   {
+    date: "December 2026",
+    title: "Hashing vs Encryption: A Complete Beginner’s Guide to Cryptography",
+    description: "A beginner-friendly guide to how hashing and encryption differ, when to use each, and how they help protect information.",
+    tags: ["Cryptography", "Hashing", "Encryption"],
+    platform: "Medium",
+    icon: "fa-medium",
+    link: "https://medium.com/@bjxyz98/hashing-vs-encryption-a-complete-beginners-guide-to-cryptography-ecb1888aaf36",
+  },
+  {
     date: "CCNA lab series",
     title: "VLAN basics: creation, assignment, and deletion",
     description: "A practical lab covering VLAN setup, switch-port assignments, and trunk links.",
