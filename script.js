@@ -346,7 +346,7 @@ function validateCertificates(certificates) {
   }
 
   certificates.forEach((certificate, index) => {
-    if (!certificate || ["title", "issuer", "date", "credentialUrl", "linkedinUrl"]
+    if (!certificate || ["title", "issuer", "date", "credentialId", "credentialUrl", "linkedinUrl"]
       .some((key) => typeof certificate[key] !== "string")) {
       throw new TypeError(`Certificate ${index + 1} is missing a required string field.`);
     }
@@ -359,6 +359,23 @@ function validateCertificates(certificates) {
   });
 }
 
+function formatCertificateDate(date) {
+  if (!date) {
+    return "Date not provided";
+  }
+
+  const parsedDate = new Date(`${date}T00:00:00Z`);
+  if (Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) {
+    throw new TypeError("Certificate dates must use the YYYY-MM-DD format.");
+  }
+  return new Intl.DateTimeFormat("en", {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+    year: "numeric",
+  }).format(parsedDate);
+}
+
 function renderCertificate(certificate) {
   const verifyLink = certificate.credentialUrl
     ? `<a class="cert-action" href="${escapeHTML(certificate.credentialUrl)}" ${externalLinkAttributes}>Verify ↗</a>`
@@ -369,7 +386,7 @@ function renderCertificate(certificate) {
     <article class="glass-card cert-card">
       <span class="issuer-badge">${escapeHTML(certificate.issuer)}</span>
       <strong>${escapeHTML(certificate.title)}</strong>
-      <span class="cert-date">${escapeHTML(certificate.date || "Date not provided")}</span>
+      <span class="cert-date">${escapeHTML(formatCertificateDate(certificate.date))}</span>
       <div class="cert-actions">
         ${verifyLink}
         <a class="cert-action" href="${escapeHTML(linkedinUrl)}" ${externalLinkAttributes}>LinkedIn ↗</a>

@@ -1,58 +1,162 @@
 [
   {
+    "title": "Artificial Intelligence Fundamentals",
+    "issuer": "IBM SkillsBuild",
+    "date": "2026-11-08",
+    "credentialId": "",
+    "credentialUrl": "https://www.credly.com/badges/7f6cef89-cc79-4421-889f-1dfba74b6182",
+    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/"
+  },
+  {
+    "title": "Fortinet NSE 1 Certified in Cybersecurity",
+    "issuer": "Fortinet Training Institute",
+    "date": "2026-09-17",
+    "credentialId": "3804451594BK",
+    "credentialUrl": "https://training.fortinet.com/admin/tool/certificate/index.php",
+    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/"
+  },
+  {
+    "title": "Introduction to Next Generation Firewall 1.0 (Fortinet NSE 2)",
+    "issuer": "Fortinet Training Institute",
+    "date": "2026-10-06",
+    "credentialId": "",
+    "credentialUrl": "https://training.fortinet.com/admin/tool/certificate/index.php",
+    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/"
+  },
+  {
+    "title": "Cybersecurity and Cloud Fundamentals 1.0",
+    "issuer": "Fortinet Training Institute",
+    "date": "2026-09-17",
+    "credentialId": "",
+    "credentialUrl": "https://training.fortinet.com/admin/tool/certificate/index.php",
+    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/"
+  },
+  {
+    "title": "The Kali Linux Complete Master Class",
+    "issuer": "Cyber Mind Space",
+    "date": "2025-10-01",
+    "credentialId": "CMS-OCT25-181",
+    "credentialUrl": "https://cybermindspace.com/certificate-verification/",
+    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/"
+  },
+  {
+    "title": "Excel Essential Training (Microsoft 365)",
+    "issuer": "LinkedIn Learning",
+    "date": "2025-06-21",
+    "credentialId": "13b18802741ade01ace7a6852d9df8d78f28752cdd3891225bc8359c0604568d",
+    "credentialUrl": "https://www.linkedin.com/learning/certificates/13b18802741ade01ace7a6852d9df8d78f28752cdd3891225bc8359c0604568d",
+    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/"
+  },
+  {
+    "title": "Java Object-Oriented Programming",
+    "issuer": "LinkedIn Learning",
+    "date": "2025-04-29",
+    "credentialId": "3f0e6e7f82ff31e7ab1fdf651298e01aad7e6bd692fb4bab0295312c5522e074",
+    "credentialUrl": "https://www.linkedin.com/learning/certificates/3f0e6e7f82ff31e7ab1fdf651298e01aad7e6bd692fb4bab0295312c5522e074",
+    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/"
+  },
+  {
+    "title": "Cybersecurity Mastery",
+    "issuer": "Unstop",
+    "date": "",
+    "credentialId": "",
+    "credentialUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/",
+    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/"
+  },
+  {
+    "title": "Hack an AI Agent Live (When AI Trusts AI)",
+    "issuer": "EC-Council",
+    "date": "2026-08-26",
+    "credentialId": "ECC-AIA-0826",
+    "credentialUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/",
+    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/"
+  },
+  {
+    "title": "Islington Hackathon 2026 — Certificate of Participation (Team Zero-Day)",
+    "issuer": "Islington WebDev Community / Islington College Kathmandu",
+    "date": "2026-09-13",
+    "credentialId": "",
+    "credentialUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/",
+    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/"
+  },
+  {
+    "title": "Summer Semester Assessment Program — Software QA Analyst",
+    "issuer": "inTalent / ING Higher Education / Islington College",
+    "date": "",
+    "credentialId": "",
+    "credentialUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/",
+    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/"
+  },
+  {
+    "title": "Intro to Machine Learning",
+    "issuer": "Kaggle",
+    "date": "2026-11-03",
+    "credentialId": "",
+    "credentialUrl": "https://www.kaggle.com/learn/certification",
+    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/"
+  },
+  {
     "title": "AWS Cloud Architecting",
     "issuer": "AWS Academy",
     "date": "",
-    "credentialUrl": "",
-    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/"
+    "credentialId": "",
+    "credentialUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/",
+    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/"
   },
   {
-    "title": "AWS Cloud Foundations",
+    "title": "AWS Academy Graduate - Cloud Foundations - Training Badge",
     "issuer": "AWS Academy",
     "date": "",
-    "credentialUrl": "",
-    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/"
+    "credentialId": "",
+    "credentialUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/",
+    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/"
   },
   {
     "title": "IT Security Foundations: Network Security",
     "issuer": "LinkedIn Learning",
     "date": "",
-    "credentialUrl": "",
-    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/"
+    "credentialId": "",
+    "credentialUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/",
+    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/"
   },
   {
     "title": "Firewall Administration Essential Training",
     "issuer": "LinkedIn Learning",
     "date": "",
-    "credentialUrl": "",
-    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/"
+    "credentialId": "",
+    "credentialUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/",
+    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/"
   },
   {
     "title": "SIEM for Log Management",
     "issuer": "Islington College",
     "date": "",
-    "credentialUrl": "",
-    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/"
+    "credentialId": "",
+    "credentialUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/",
+    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/"
   },
   {
-    "title": "IS Audit",
+    "title": "IS Audit Certificate",
     "issuer": "Islington College",
     "date": "",
-    "credentialUrl": "",
-    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/"
+    "credentialId": "",
+    "credentialUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/",
+    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/"
   },
   {
     "title": "Networking Basics",
     "issuer": "Cisco Networking Academy",
     "date": "",
-    "credentialUrl": "",
-    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/"
+    "credentialId": "",
+    "credentialUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/",
+    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/"
   },
   {
     "title": "Introduction to Cybersecurity",
     "issuer": "Cisco Networking Academy",
     "date": "",
-    "credentialUrl": "",
-    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/"
+    "credentialId": "",
+    "credentialUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/",
+    "linkedinUrl": "https://www.linkedin.com/in/bijaykumaryadav/details/certifications/"
   }
 ]
