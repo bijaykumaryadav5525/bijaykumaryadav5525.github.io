@@ -305,18 +305,14 @@ async function loadGitHubProjects() {
       target.innerHTML = `
         <div class="project-state project-state-stale" role="status">
           <p>Live GitHub refresh failed (${escapeHTML(refreshError)}). Showing the saved repository snapshot.</p>
-          <button class="project-retry" type="button">Retry</button>
         </div>
         ${snapshot.map(renderProjectCard).join("")}`;
-      target.querySelector(".project-retry").addEventListener("click", loadGitHubProjects);
     } catch (snapshotError) {
       console.error("Unable to load the saved GitHub repository snapshot:", snapshotError);
       target.innerHTML = `
         <div class="project-state project-state-error" role="alert">
           <p>GitHub projects and the saved snapshot could not be loaded. Check your connection and try again.</p>
-          <button class="project-retry" type="button">Retry</button>
         </div>`;
-      target.querySelector(".project-retry").addEventListener("click", loadGitHubProjects);
     }
   }
 }
