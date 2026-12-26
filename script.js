@@ -290,12 +290,34 @@ async function loadGitHubProjects() {
     target.innerHTML = repositories.map(renderProjectCard).join("");
   } catch (error) {
     console.error("Unable to load GitHub repositories:", error);
-    target.innerHTML = `
-      <div class="project-state project-state-error" role="alert">
-        <p>GitHub projects could not be loaded. Check your connection and try again.</p>
-        <button class="project-retry" type="button">Retry</button>
-      </div>`;
-    target.querySelector(".project-retry").addEventListener("click", loadGitHubProjects);
+    try {
+      const snapshotResponse = await fetch("github-repositories.json", { cache: "no-store" });
+      if (!snapshotResponse.ok) {
+        throw new Error(`Repository snapshot returned HTTP ${snapshotResponse.status}.`);
+      }
+
+      const snapshot = await snapshotResponse.json();
+      if (!Array.isArray(snapshot) || snapshot.length === 0) {
+        throw new TypeError("Repository snapshot is empty or invalid.");
+      }
+
+      const refreshError = error instanceof Error ? error.message : "Unknown GitHub API error.";
+      target.innerHTML = `
+        <div class="project-state project-state-stale" role="status">
+          <p>Live GitHub refresh failed (${escapeHTML(refreshError)}). Showing the saved repository snapshot.</p>
+          <button class="project-retry" type="button">Retry</button>
+        </div>
+        ${snapshot.map(renderProjectCard).join("")}`;
+      target.querySelector(".project-retry").addEventListener("click", loadGitHubProjects);
+    } catch (snapshotError) {
+      console.error("Unable to load the saved GitHub repository snapshot:", snapshotError);
+      target.innerHTML = `
+        <div class="project-state project-state-error" role="alert">
+          <p>GitHub projects and the saved snapshot could not be loaded. Check your connection and try again.</p>
+          <button class="project-retry" type="button">Retry</button>
+        </div>`;
+      target.querySelector(".project-retry").addEventListener("click", loadGitHubProjects);
+    }
   }
 }
 

@@ -1,0 +1,135 @@
+[
+  {
+    "name": "emotionsense",
+    "description": "EmotionSense - browser-based text emotion detector for joy, sadness, anger, love, fear, and surprise",
+    "language": "Jupyter Notebook",
+    "topics": ["bag-of-words", "css", "emotion-detection", "html", "javascript", "machine-learning", "nlp", "nltk", "numpy", "pandas", "python", "scikit-learn", "text-classification"],
+    "html_url": "https://github.com/bijaykumaryadav5525/emotionsense"
+  },
+  {
+    "name": "churn_project",
+    "description": "Telco customer churn prediction using machine learning, pandas, seaborn, scikit-learn, and XGBoost, with an interactive web dashboard.",
+    "language": "Jupyter Notebook",
+    "topics": ["customer-churn", "data-science", "javascript", "jupyter-notebook", "machine-learning", "pandas", "python", "scikit-learn", "seaborn", "xgboost"],
+    "html_url": "https://github.com/bijaykumaryadav5525/churn_project"
+  },
+  {
+    "name": "penguin_project",
+    "description": "Educational Flask penguin species classifier with screenshots and aggregate model metrics.",
+    "language": "Jupyter Notebook",
+    "topics": ["data-science", "flask", "machine-learning", "python", "scikit-learn"],
+    "html_url": "https://github.com/bijaykumaryadav5525/penguin_project"
+  },
+  {
+    "name": "iristune-iris-classification-gridsearch",
+    "description": "Educational Iris species classifier with GridSearchCV, interactive Streamlit dashboard, and model comparison.",
+    "language": "Jupyter Notebook",
+    "topics": ["data-science", "gridsearchcv", "machine-learning", "python", "scikit-learn", "streamlit"],
+    "html_url": "https://github.com/bijaykumaryadav5525/iristune-iris-classification-gridsearch"
+  },
+  {
+    "name": "HeartCare-Heart-Disease-Prediction",
+    "description": "Educational Streamlit heart disease prediction prototype with screenshots and aggregate model metrics.",
+    "language": "Jupyter Notebook",
+    "topics": ["data-science", "healthcare", "heart-disease-prediction", "machine-learning", "python", "scikit-learn", "streamlit"],
+    "html_url": "https://github.com/bijaykumaryadav5525/HeartCare-Heart-Disease-Prediction"
+  },
+  {
+    "name": "bijaykumaryadav5525",
+    "description": "Profile README for machine learning, cybersecurity, networking, and project-based learning",
+    "language": null,
+    "topics": [],
+    "html_url": "https://github.com/bijaykumaryadav5525/bijaykumaryadav5525"
+  },
+  {
+    "name": "Gym-management-system-java",
+    "description": "Java Swing gym-membership application for registration, attendance, payments, and file-based records.",
+    "language": "Java",
+    "topics": ["desktop-application", "gym-management", "java", "object-oriented-programming", "swing"],
+    "html_url": "https://github.com/bijaykumaryadav5525/Gym-management-system-java"
+  },
+  {
+    "name": "E-Commerce-Website-Web-Development-",
+    "description": "Full-stack e-commerce application with product catalogs, shopping-cart workflows, and user authentication.",
+    "language": null,
+    "topics": ["ecommerce", "shopping-cart", "user-authentication", "web-development"],
+    "html_url": "https://github.com/bijaykumaryadav5525/E-Commerce-Website-Web-Development-"
+  },
+  {
+    "name": "WeCare-Beauty-Store-Inventory-Python-File-I-O-",
+    "description": "Python inventory and sales application with stock tracking, invoice generation, promotions, and price markups.",
+    "language": "Python",
+    "topics": ["file-io", "inventory-management", "invoicing", "python", "sales"],
+    "html_url": "https://github.com/bijaykumaryadav5525/WeCare-Beauty-Store-Inventory-Python-File-I-O-"
+  },
+  {
+    "name": "sql-injection-project-",
+    "description": "Educational PHP security lab comparing SQL injection examples with prepared-statement mitigations.",
+    "language": "PHP",
+    "topics": ["cybersecurity", "education", "php", "secure-coding", "sql-injection"],
+    "html_url": "https://github.com/bijaykumaryadav5525/sql-injection-project-"
+  },
+  {
+    "name": "ccna-and-cybersecurity-learning-platform",
+    "description": "React and TypeScript learning platform with CCNA labs, quizzes, and cybersecurity study tools.",
+    "language": "TypeScript",
+    "topics": ["cybersecurity", "education", "networking", "react", "typescript"],
+    "html_url": "https://github.com/bijaykumaryadav5525/ccna-and-cybersecurity-learning-platform"
+  },
+  {
+    "name": "learning-certificate",
+    "description": "Portfolio of ING Skill Academy course-completion certificates and learning milestones.",
+    "language": null,
+    "topics": ["certificates", "learning", "portfolio", "professional-development"],
+    "html_url": "https://github.com/bijaykumaryadav5525/learning-certificate"
+  },
+  {
+    "name": "bijaykumaryadav5525.github.io",
+    "description": "Personal portfolio featuring projects and learning in machine learning, cybersecurity, and networking.",
+    "language": "HTML",
+    "topics": ["cybersecurity", "html", "machine-learning", "networking", "portfolio"],
+    "html_url": "https://github.com/bijaykumaryadav5525/bijaykumaryadav5525.github.io"
+  },
+  {
+    "name": "Nepali-interest-calculator",
+    "description": "Responsive Bikram Sambat interest calculator with App Anniversary compounding and a period-by-period breakdown.",
+    "language": "HTML",
+    "topics": ["bikram-sambat", "interest-calculator", "javascript", "nepali-calendar", "web-app"],
+    "html_url": "https://github.com/bijaykumaryadav5525/Nepali-interest-calculator"
+  },
+  {
+    "name": "Nepali-loan",
+    "description": "Responsive Bikram Sambat loan-interest calculator using the App Anniversary carry-forward principal method.",
+    "language": "HTML",
+    "topics": ["bikram-sambat", "interest-calculator", "javascript", "loan-calculator", "nepali-calendar"],
+    "html_url": "https://github.com/bijaykumaryadav5525/Nepali-loan"
+  },
+  {
+    "name": "car-price-estimator",
+    "description": "Used Ford vehicle price estimator built with Python, scikit-learn, and Flask.",
+    "language": "Jupyter Notebook",
+    "topics": ["flask", "machine-learning", "python", "scikit-learn", "used-car-prices"],
+    "html_url": "https://github.com/bijaykumaryadav5525/car-price-estimator"
+  },
+  {
+    "name": "titanic-survival-predictor",
+    "description": "Interactive Titanic survival predictor using Logistic Regression, HTML, CSS and JavaScript. Includes the dataset, training notebook, model comparison and charts.",
+    "language": "Jupyter Notebook",
+    "topics": ["css", "data-science", "html", "javascript", "logistic-regression", "machine-learning", "survival-prediction", "titanic"],
+    "html_url": "https://github.com/bijaykumaryadav5525/titanic-survival-predictor"
+  },
+  {
+    "name": "api",
+    "description": null,
+    "language": null,
+    "topics": [],
+    "html_url": "https://github.com/bijaykumaryadav5525/api"
+  },
+  {
+    "name": "arduino-radar-missile-launcher",
+    "description": "Automatic Radar Missile Launcher using Arduino Uno, HC-SR04 ultrasonic sensor, and SG90 servo motors",
+    "language": "C++",
+    "topics": [],
+    "html_url": "https://github.com/bijaykumaryadav5525/arduino-radar-missile-launcher"
+  }
+]

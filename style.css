@@ -1116,6 +1116,7 @@ button {
 }
 
 .project-state-error,
+.project-state-stale,
 .certificate-state-error {
   display: flex;
   align-items: center;
@@ -1124,6 +1125,7 @@ button {
 }
 
 .project-state-error p,
+.project-state-stale p,
 .certificate-state-error p {
   margin: 0;
 }
@@ -1605,6 +1607,7 @@ footer {
   }
 
   .project-state-error,
+  .project-state-stale,
   .certificate-state-error {
     align-items: flex-start;
     flex-direction: column;
