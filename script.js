@@ -1,22 +1,413 @@
-const navLinks=[['About','#about'],['Skills','#skills'],['Projects','#projects'],['Case Studies','#case-studies'],['Experience','#experience'],['Blog','#blog'],['Education','#education']];
-const typingWords=['Bijay Kumar Yadav','Cybersecurity Student','Network Security Enthusiast','Ethical Hacker'];
-const skills=[['Networking','fa-network-wired',['OSI Model','TCP/IP Suite','IPv4 & IPv6','Subnetting','Router / Switch Config','VLAN','DHCP','DNS','Wireless Networking','Network Troubleshooting']],['Cybersecurity','fa-shield-halved',['Vulnerability Assessment','Network Scanning','Enumeration','Web App Security','SIEM Log Management','IS Audit','Virtual Lab Setup']],['Programming & OS','fa-code',['Python','Java','HTML','CSS','JavaScript','Windows','Kali Linux','Debian']],['Tools & Cloud','fa-toolbox',['Cisco Packet Tracer','Wireshark','Oracle VirtualBox','Git','Arduino IDE','AWS Cloud Fundamentals']],['System Admin & Windows','fa-server',['Active Directory','User & Group Management','User Permissions','Access Control','File & Folder Permissions','Windows Server','Remote Access','System Troubleshooting']]];
-const projects=[['Gym Management System','fa-dumbbell','#ec4899','Java · Swing · OOP','Desktop application automating gym operations: member registration, payment tracking, and attendance logging using OOP principles.','https://github.com/bijaykumaryadav5525/Gym-management-system-java'],['WeCare Beauty Store Inventory','fa-store','#34d399','Python · File I/O','Console-based inventory system with buy three get one free logic, invoice generation, and dynamic price markup.','https://github.com/bijaykumaryadav5525/WeCare-Beauty-Store-Inventory-Python-File-I-O-'],['E-Commerce Website','fa-cart-shopping','#a78bfa','HTML · CSS · JavaScript','Full-featured e-commerce platform with product catalog, shopping cart, and secure user authentication simulation.','https://github.com/bijaykumaryadav5525/E-Commerce-Website-Web-Development-'],['SQL Injection Detection','fa-database','#fbbf24','Python · Security Lab','Dedicated local environment to study and detect injection vulnerabilities. Automated scanning tool built for educational purposes.','https://github.com/bijaykumaryadav5525/sql-injection-project-'],['Radar Missile Launcher (IoT)','fa-microchip','#d4a373','Arduino · Embedded C++','Automatic radar-based missile launcher system using an ultrasonic sensor and servo motors with Arduino as the core microcontroller.','https://github.com/bijaykumaryadav5525/arduino-radar-missile-launcher']];
-const cases=[['SolarWinds Supply Chain Attack','fa-globe','Analysis of the 2020 Russian state-sponsored attack that compromised SolarWinds\' build system, injecting malware into legitimate updates. Explores supply chain security lessons.','#supplychain #cybersecurity','public/case studies/solarwind_case_stydy.html'],['Stuxnet - Cyber-Physical Attack','fa-microchip','Stuxnet (2010) was a state-sponsored worm that targeted Iran\'s nuclear centrifuges, manipulating PLCs to cause physical damage while hiding its activity - a landmark in cyber-warfare.','#stuxnet #cyberwarfare #ICS','public/case studies/Stuxnet_Case_Studies.html'],['Risk & Crisis Management','fa-briefcase','Examination of a large-scale phishing campaign against financial institutions, covering incident response, stakeholder communication, and business continuity strategies.','#phishing #crisismanagement #IR','public/case studies/Risk_Crisis (two case studies).html'],['Shai Hulud DDoS Attack','fa-server','Analysis of a massive DDoS campaign that leveraged amplification techniques to disrupt cloud services globally, exploring mitigation and resilience strategies.','#ddos #cloudsecurity #resilience','public/case studies/Shai_Hulud_Case_Study.html']];
-const blogs=[['CCNA Lab Series - Day 1/30','VLAN Basics (Creation, Assignment & Deletion)','A practical CCNA lab solution covering VLAN creation, assigning switch ports, trunk links, and VLAN deletion using a three-switch topology.',['CCNA','VLAN','Cisco Packet Tracer'],'https://www.linkedin.com/posts/bijay-kumar-yadav-6a2b3b369_ccna-cisco-networking-activity-7491845467207544833-xIvH?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFt4lRoBPC7m5j1lMIRlAvrV_kp8TZontTE','LinkedIn','fa-linkedin-in'],['Aug 16, 2026','Kioptrix: Level 1 (#1) - Complete Beginner Walkthrough','A beginner-friendly walkthrough of Kioptrix Level 1, breaking down the steps to solve the challenge and understand the core concepts behind it.',['Walkthrough','Beginner','CTF'],'https://medium.com/@bjxyz98/kioptrix-level-1-1-complete-beginner-walkthrough-98e66fb3d17b','Medium','fa-medium'],['Aug 16, 2026','Hacker101 Source Code Enumeration: A little something to get you started','An introduction to source code enumeration techniques using the Hacker101 platform - perfect for anyone starting their bug bounty journey.',['Source Code','Enumeration','Hacker101'],'https://medium.com/@bjxyz98/hacker101-source-code-enumeration-a-little-something-to-get-you-started-b2c50fcbedb5','Medium','fa-medium'],['Aug 13, 2026','I Thought Linux Was Just a Black Screen - 30 Commands That Changed How I See Networks','Why Linux matters for cybersecurity and networking - plus 30 essential commands that transformed my understanding of how networks really work.',['Linux','Networking','Commands'],'https://medium.com/@bjxyz98/i-thought-linux-was-just-a-black-screen-until-these-30-commands-changed-how-i-see-networks-e7fbd5ae3964','Medium','fa-medium'],['Aug 13, 2026','Networking & Security 101: DNS, OSI Model, Subnetting, TCP/UDP, and the CIA Triad Explained','A comprehensive crash course on foundational networking and security concepts - from the OSI model to the CIA triad - written for aspiring security professionals.',['Networking 101','OSI Model','CIA Triad'],'https://medium.com/@bjxyz98/networking-security-101-dns-osi-model-subnetting-tcp-udp-and-the-cia-triad-explained-5bb5d83f28f1','Medium','fa-medium']];
-const certs=[['AWS Cloud Architecting','AWS Academy'],['AWS Cloud Foundations','AWS Academy'],['IT Security Foundations: Network Security','LinkedIn Learning'],['Firewall Administration Essential Training','LinkedIn Learning'],['SIEM for Log Management (SIEP)','Islington College'],['IS Audit (SIEP)','Islington College'],['Networking Basics','Cisco Networking Academy'],['Introduction to Cybersecurity','Cisco Networking Academy'],['Kali Linux Complete Master Class','Cyber Mind Space'],['Cybersecurity Foundations','LinkedIn Learning'],['Java Object-Oriented Programming','LinkedIn Learning']];
-const esc=value=>String(value).replace(/[&<>'"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
-const sectionHeader=(id,icon,tag,title,accent,description)=>{document.getElementById(id).innerHTML=`<div class="section-header"><span class="section-eyebrow"><i class="fa-solid ${icon}"></i> ${tag}</span><h2>${title} ${accent?`<span>${accent}</span>`:''}</h2><p>${description}</p></div>`};
-const linkItems=navLinks.map(([label,href])=>`<li><a href="${href}">${label}</a></li>`).join('');
-document.getElementById('desktop-links').innerHTML=linkItems;document.getElementById('mobile-links').innerHTML=linkItems;document.getElementById('footer-links').innerHTML=navLinks.concat([['Certifications','#certifications']]).map(([label,href])=>`<li><a href="${href}">${label}</a></li>`).join('');
-sectionHeader('skills-header','fa-microchip','Expertise','Core','Skills','Technologies and tools I work with to build secure, resilient systems.');sectionHeader('projects-header','fa-folder-open','Work','Projects','','Development work and hands-on security implementations.');sectionHeader('case-header','fa-magnifying-glass-chart','Analysis','Case','Studies','In-depth security analyses from real-world incidents and attacks.');sectionHeader('experience-header','fa-briefcase','Career','Professional','Experience','Hands-on industry exposure in network security and infrastructure.');sectionHeader('blog-header','fa-pen-fancy','Writing','Blog','Posts','Walkthroughs, security concepts, and practical insights from my learning journey.');sectionHeader('cert-header','fa-certificate','Credentials','Certifications &','Training','Professional development and continuous learning in cybersecurity and cloud.');sectionHeader('education-header','fa-graduation-cap','Academics','','Education','Academic background and qualifications.');
-document.getElementById('skills-list').innerHTML=skills.map(([title,icon,tags])=>`<article class="glass-card skill-card"><h3><i class="fa-solid ${icon}"></i> ${title}</h3><div class="tags">${tags.map(tag=>`<span class="tag">${tag}</span>`).join('')}</div></article>`).join('');
-document.getElementById('projects-list').innerHTML=projects.map(([title,icon,color,tech,description,link])=>`<article class="glass-card project-card"><div class="project-icon" style="color:${color}"><i class="fa-solid ${icon}"></i></div><h3>${title}</h3><div class="project-tech">${tech}</div><p>${description}</p><a class="small-button" href="${link}" target="_blank" rel="noopener">GitHub <i class="fa-brands fa-github"></i></a></article>`).join('');
-document.getElementById('case-list').innerHTML=cases.map(([title,icon,description,tag,link])=>`<a class="glass-card case-card" href="${link}" target="_blank" rel="noopener"><div class="case-icon"><i class="fa-solid ${icon}"></i></div><h3>${title}</h3><p>${description}</p><span class="tag">${tag}</span></a>`).join('');
-document.getElementById('experience-list').innerHTML=`<article class="glass-card experience-card"><div class="experience-top"><h3>Network &amp; Security Intern</h3><div><div class="company">Techno Planet Pvt. Ltd.</div><a class="company" href="https://tknoplanet.com/" target="_blank" rel="noopener"><u>LINK</u></a></div></div><div class="experience-meta"><span><i class="fa-solid fa-location-dot"></i> Sanepa-1, Lalitpur, Nepal</span><span><i class="fa-solid fa-calendar-days"></i> 2026 - Present</span></div><ul>${['Configure and manage network devices including routers, switches, wireless access points and firewalls.','Assist with network deployment, IP addressing, VLAN configuration and troubleshooting of wired and wireless connectivity.','Configure firewall rules, access controls and security policies to maintain secure network infrastructure.','Visit client sites to observe, analyze and understand real-world network architecture, infrastructure and security operations.','Perform on-site configuration, installation and troubleshooting of routers, switches, access points, firewalls and other networking equipment.','Assist in implementing network security measures, device hardening and access control to protect network resources.','Monitor and troubleshoot network connectivity, device configuration and performance-related issues.'].map(point=>`<li>${point}</li>`).join('')}</ul></article>`;
-document.getElementById('blog-list').innerHTML=blogs.map(([date,title,description,tags,link,platform,icon])=>`<article class="glass-card blog-card"><div class="blog-meta"><i class="fa-brands ${icon}"></i>${date}</div><h3><a href="${link}" target="_blank" rel="noopener">${title}</a></h3><p>${description}</p><div class="tags">${tags.map(tag=>`<span class="tag">${tag}</span>`).join('')}</div><a class="company" href="${link}" target="_blank" rel="noopener">Read on ${platform} <i class="fa-solid fa-arrow-right"></i></a></article>`).join('');
-document.getElementById('cert-list').innerHTML=certs.map(([name,org])=>`<a class="glass-card cert-card" href="https://www.linkedin.com/in/bijay-kumar-yadav-6a2b3b369/" target="_blank" rel="noopener"><div><strong>${name}</strong><small>${org}</small></div><span class="year">2026</span></a>`).join('');
-const education=[['public/images/islington.jpg','fa-building-columns','BSc (Hons) Computer Networking & IT Security','Islington College · London Metropolitan University','Kamal Marg, Kamalpokhari, Kathmandu · 2024 - Present','https://islington.edu.np/'],['public/images/kmc.jpg','fa-school','SLC (School Leaving Certificate)','Kathmandu Model College (KMC) · NEB','Bagbazar, Kathmandu · 2023 - 2024','https://ktmmodelcollege.edu.np/'],['public/images/shree shards.avif','fa-graduation-cap','SEE (Secondary Education Examination)','Shree Sharda Namuna Academy · NEB','Lahan-1, Siraha · 2023','https://www.facebook.com/coolrajesh36']];document.getElementById('education-list').innerHTML=education.map(([image,icon,title,institute,meta,link])=>`<a class="glass-card education-card" href="${link}" target="_blank" rel="noopener"><img src="${image}" alt="${institute}"><div class="edu-icon"><i class="fa-solid ${icon}"></i></div><h3>${title}</h3><div class="institute">${institute}</div><div class="meta">${meta}</div></a>`).join('');
-const socials=[['fa-github','https://github.com/bijaykumaryadav5525','GitHub'],['fa-linkedin-in','https://www.linkedin.com/in/bijay-kumar-yadav-6a2b3b369/','LinkedIn'],['fa-medium-m','https://medium.com/@bjxyz98','Medium'],['fa-facebook-f','https://www.facebook.com/bijay.yadav.57459','Facebook'],['fa-instagram','https://www.instagram.com/bijayyadav413/','Instagram']];document.getElementById('social-links').innerHTML=socials.map(([icon,href,label])=>`<a href="${href}" target="_blank" rel="noopener" aria-label="${label}"><i class="fa-brands ${icon}"></i></a>`).join('');
-const header=document.getElementById('site-header'),menu=document.getElementById('mobile-nav'),toggle=document.getElementById('menu-toggle');toggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',open);toggle.innerHTML=`<i class="fa-solid fa-${open?'xmark':'bars'}"></i>`});document.querySelectorAll('.mobile-nav a').forEach(link=>link.addEventListener('click',()=>{menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.innerHTML='<i class="fa-solid fa-bars"></i>'}));window.addEventListener('scroll',()=>{header.classList.toggle('scrolled',scrollY>80);document.getElementById('back-to-top').classList.toggle('visible',scrollY>500)});document.getElementById('back-to-top').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
-let word=0,index=0,deleting=false;function type(){const current=typingWords[word];index+=deleting?-1:1;document.getElementById('typed-text').textContent=current.slice(0,index);let delay=deleting?60:120;if(!deleting&&index===current.length){deleting=true;delay=2000}else if(deleting&&index===0){deleting=false;word=(word+1)%typingWords.length;delay=400}setTimeout(type,delay)}setTimeout(type,120);
+const NAV_LINKS = [
+  ["About", "#about"],
+  ["Skills", "#skills"],
+  ["Projects", "#projects"],
+  ["Case studies", "#case-studies"],
+  ["Experience", "#experience"],
+  ["Writing", "#blog"],
+  ["Education", "#education"],
+];
+
+const SKILL_GROUPS = [
+  {
+    title: "Networking",
+    icon: "fa-network-wired",
+    tags: ["OSI Model", "TCP/IP", "IPv4 & IPv6", "Subnetting", "VLAN", "DHCP", "DNS", "Wireless networks", "Troubleshooting"],
+  },
+  {
+    title: "Cybersecurity",
+    icon: "fa-shield-halved",
+    tags: ["Vulnerability assessment", "Network scanning", "Enumeration", "Web security", "SIEM", "IS audit", "Virtual labs"],
+  },
+  {
+    title: "Programming & operating systems",
+    icon: "fa-code",
+    tags: ["Python", "Java", "HTML", "CSS", "JavaScript", "Windows", "Kali Linux", "Debian"],
+  },
+  {
+    title: "Tools & cloud",
+    icon: "fa-toolbox",
+    tags: ["Wireshark", "Cisco Packet Tracer", "VirtualBox", "Git", "Arduino", "AWS fundamentals"],
+  },
+  {
+    title: "Systems administration",
+    icon: "fa-server",
+    tags: ["Active Directory", "Windows Server", "Access control", "Permissions", "Remote access", "System support"],
+  },
+];
+
+const PROJECTS = [
+  {
+    title: "Gym Management System",
+    icon: "fa-dumbbell",
+    color: "#0e9c88",
+    tech: "Java · Swing · OOP",
+    description: "A desktop application for member registration, payment tracking, and attendance management.",
+    link: "https://github.com/bijaykumaryadav5525/Gym-management-system-java",
+  },
+  {
+    title: "WeCare Beauty Store Inventory",
+    icon: "fa-store",
+    color: "#d77d45",
+    tech: "Python · File I/O",
+    description: "An inventory tool with invoice generation, price markups, and a buy-three-get-one offer.",
+    link: "https://github.com/bijaykumaryadav5525/WeCare-Beauty-Store-Inventory-Python-File-I-O-",
+  },
+  {
+    title: "E-Commerce Website",
+    icon: "fa-cart-shopping",
+    color: "#6f70c8",
+    tech: "HTML · CSS · JavaScript",
+    description: "A web development project with a product catalog, shopping cart, and authentication demo.",
+    link: "https://github.com/bijaykumaryadav5525/E-Commerce-Website-Web-Development-",
+  },
+  {
+    title: "SQL Injection Detection",
+    icon: "fa-database",
+    color: "#c69235",
+    tech: "Python · Security lab",
+    description: "An educational security lab for learning about injection vulnerabilities and detection.",
+    link: "https://github.com/bijaykumaryadav5525/sql-injection-project-",
+  },
+  {
+    title: "Radar Launcher (IoT)",
+    icon: "fa-microchip",
+    color: "#627f9b",
+    tech: "Arduino · Embedded C++",
+    description: "A sensor-and-servo Arduino experiment demonstrating radar-style object detection and movement.",
+    link: "https://github.com/bijaykumaryadav5525/arduino-radar-missile-launcher",
+  },
+];
+
+const CASE_STUDIES = [
+  {
+    title: "SolarWinds supply-chain attack",
+    icon: "fa-globe",
+    description: "Lessons from the 2020 compromise of SolarWinds' software build process and trusted updates.",
+    tags: ["Supply chain", "Security"],
+    link: "assets/case-studies/solarwind_case_stydy.html",
+  },
+  {
+    title: "Stuxnet and cyber-physical systems",
+    icon: "fa-microchip",
+    description: "A look at how Stuxnet targeted industrial control systems and changed cyber-warfare discussions.",
+    tags: ["Industrial security", "Malware"],
+    link: "assets/case-studies/Stuxnet_Case_Studies.html",
+  },
+  {
+    title: "Risk & crisis management",
+    icon: "fa-briefcase",
+    description: "Incident response, stakeholder communication, and continuity planning during a phishing incident.",
+    tags: ["Incident response", "Risk"],
+    link: "assets/case-studies/Risk_Crisis (two case studies).html",
+  },
+  {
+    title: "DDoS attack analysis",
+    icon: "fa-server",
+    description: "An overview of denial-of-service tactics and practical approaches to service resilience.",
+    tags: ["DDoS", "Resilience"],
+    link: "assets/case-studies/Shai_Hulud_Case_Study.html",
+  },
+];
+
+const EXPERIENCE = {
+  role: "Network & Security Intern",
+  company: "Techno Planet Pvt. Ltd.",
+  companyLink: "https://tknoplanet.com/",
+  location: "Sanepa, Lalitpur, Nepal",
+  period: "2026 – Present",
+  points: [
+    "Assist with the setup and troubleshooting of routers, switches, wireless access points, and firewalls.",
+    "Support IP addressing, VLAN configuration, and wired and wireless connectivity.",
+    "Help apply firewall rules, access controls, and device-hardening practices.",
+    "Observe client network infrastructure and assist with on-site installation and support.",
+  ],
+};
+
+const BLOG_POSTS = [
+  {
+    date: "CCNA lab series",
+    title: "VLAN basics: creation, assignment, and deletion",
+    description: "A practical lab covering VLAN setup, switch-port assignments, and trunk links.",
+    tags: ["CCNA", "VLAN", "Packet Tracer"],
+    platform: "LinkedIn",
+    icon: "fa-linkedin-in",
+    link: "https://www.linkedin.com/posts/bijay-kumar-yadav-6a2b3b369_ccna-cisco-networking-activity-7491845467207544833-xIvH",
+  },
+  {
+    date: "Walkthrough",
+    title: "Kioptrix: Level 1 — beginner walkthrough",
+    description: "Notes on approaching a beginner-friendly security lab and understanding each step.",
+    tags: ["Walkthrough", "CTF", "Learning"],
+    platform: "Medium",
+    icon: "fa-medium",
+    link: "https://medium.com/@bjxyz98/kioptrix-level-1-1-complete-beginner-walkthrough-98e66fb3d17b",
+  },
+  {
+    date: "Hacker101",
+    title: "Source-code enumeration: a place to start",
+    description: "An introduction to source-code enumeration for people beginning their bug-bounty journey.",
+    tags: ["Source code", "Enumeration", "Hacker101"],
+    platform: "Medium",
+    icon: "fa-medium",
+    link: "https://medium.com/@bjxyz98/hacker101-source-code-enumeration-a-little-something-to-get-you-started-b2c50fcbedb5",
+  },
+  {
+    date: "Linux & networking",
+    title: "30 Linux commands that changed how I see networks",
+    description: "A personal introduction to useful Linux commands and the network details they reveal.",
+    tags: ["Linux", "Networking", "Commands"],
+    platform: "Medium",
+    icon: "fa-medium",
+    link: "https://medium.com/@bjxyz98/i-thought-linux-was-just-a-black-screen-until-these-30-commands-changed-how-i-see-networks-e7fbd5ae3964",
+  },
+  {
+    date: "Networking & security",
+    title: "DNS, subnetting, TCP/UDP, and the CIA triad",
+    description: "A beginner-friendly overview of networking foundations and core security concepts.",
+    tags: ["Networking", "OSI model", "Security"],
+    platform: "Medium",
+    icon: "fa-medium",
+    link: "https://medium.com/@bjxyz98/networking-security-101-dns-osi-model-subnetting-tcp-udp-and-the-cia-triad-explained-5bb5d83f28f1",
+  },
+];
+
+const CERTIFICATIONS = [
+  ["AWS Cloud Architecting", "AWS Academy"],
+  ["AWS Cloud Foundations", "AWS Academy"],
+  ["IT Security Foundations: Network Security", "LinkedIn Learning"],
+  ["Firewall Administration Essential Training", "LinkedIn Learning"],
+  ["SIEM for Log Management", "Islington College"],
+  ["IS Audit", "Islington College"],
+  ["Networking Basics", "Cisco Networking Academy"],
+  ["Introduction to Cybersecurity", "Cisco Networking Academy"],
+  ["Kali Linux Complete Master Class", "Cyber Mind Space"],
+  ["Cybersecurity Foundations", "LinkedIn Learning"],
+  ["Java Object-Oriented Programming", "LinkedIn Learning"],
+];
+
+const EDUCATION = [
+  {
+    image: "assets/images/islington.jpg",
+    icon: "fa-building-columns",
+    title: "BSc (Hons) Computer Networking & IT Security",
+    institute: "Islington College · London Metropolitan University",
+    meta: "Kathmandu · 2024 – Present",
+    link: "https://islington.edu.np/",
+  },
+  {
+    image: "assets/images/kmc.jpg",
+    icon: "fa-school",
+    title: "School Leaving Certificate",
+    institute: "Kathmandu Model College · NEB",
+    meta: "Kathmandu · 2023 – 2024",
+    link: "https://ktmmodelcollege.edu.np/",
+  },
+  {
+    image: "assets/images/shree shards.avif",
+    icon: "fa-graduation-cap",
+    title: "Secondary Education Examination",
+    institute: "Shree Sharda Namuna Academy · NEB",
+    meta: "Siraha · 2023",
+    link: "https://www.facebook.com/coolrajesh36",
+  },
+];
+
+const SOCIAL_LINKS = [
+  ["fa-github", "https://github.com/bijaykumaryadav5525", "GitHub"],
+  ["fa-linkedin-in", "https://www.linkedin.com/in/bijay-kumar-yadav-6a2b3b369/", "LinkedIn"],
+  ["fa-medium", "https://medium.com/@bjxyz98", "Medium"],
+  ["fa-facebook-f", "https://www.facebook.com/bijay.yadav.57459", "Facebook"],
+  ["fa-instagram", "https://www.instagram.com/bijayyadav413/", "Instagram"],
+];
+
+const escapeHTML = (value) =>
+  String(value).replace(/[&<>"']/g, (character) => {
+    const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+    return entities[character];
+  });
+
+const localAssetUrl = (path) => path.split("/").map(encodeURIComponent).join("/");
+const renderTags = (tags) => tags.map((tag) => `<span class="tag">${escapeHTML(tag)}</span>`).join("");
+const externalLinkAttributes = 'target="_blank" rel="noopener noreferrer"';
+
+function renderSectionHeader(targetId, icon, tag, title, accent, description) {
+  const target = document.getElementById(targetId);
+  target.innerHTML = `
+    <div class="section-header">
+      <span class="section-eyebrow"><i class="fa-solid ${icon}" aria-hidden="true"></i> ${escapeHTML(tag)}</span>
+      <h2>${escapeHTML(title)} ${accent ? `<span>${escapeHTML(accent)}</span>` : ""}</h2>
+      <p>${escapeHTML(description)}</p>
+    </div>`;
+}
+
+function renderNavigation() {
+  const links = NAV_LINKS
+    .map(([label, href]) => `<li><a href="${escapeHTML(href)}">${escapeHTML(label)}</a></li>`)
+    .join("");
+  document.getElementById("desktop-links").innerHTML = links;
+  document.getElementById("mobile-links").innerHTML = links;
+  document.getElementById("footer-links").innerHTML = [
+    ...NAV_LINKS,
+    ["Certifications", "#certifications"],
+  ]
+    .map(([label, href]) => `<li><a href="${escapeHTML(href)}">${escapeHTML(label)}</a></li>`)
+    .join("");
+}
+
+function renderSkills() {
+  document.getElementById("skills-list").innerHTML = SKILL_GROUPS.map((group) => `
+    <article class="glass-card skill-card">
+      <h3><i class="fa-solid ${group.icon}" aria-hidden="true"></i> ${escapeHTML(group.title)}</h3>
+      <div class="tags">${renderTags(group.tags)}</div>
+    </article>`).join("");
+}
+
+function renderProjects() {
+  document.getElementById("projects-list").innerHTML = PROJECTS.map((project) => `
+    <article class="glass-card project-card">
+      <div class="project-icon" style="color: ${project.color}">
+        <i class="fa-solid ${project.icon}" aria-hidden="true"></i>
+      </div>
+      <h3>${escapeHTML(project.title)}</h3>
+      <div class="project-tech">${escapeHTML(project.tech)}</div>
+      <p>${escapeHTML(project.description)}</p>
+      <a class="small-button" href="${escapeHTML(project.link)}" ${externalLinkAttributes}>
+        View project <i class="fa-brands fa-github" aria-hidden="true"></i>
+      </a>
+    </article>`).join("");
+}
+
+function renderCaseStudies() {
+  document.getElementById("case-list").innerHTML = CASE_STUDIES.map((study) => `
+    <a class="glass-card case-card" href="${localAssetUrl(study.link)}">
+      <div class="case-icon"><i class="fa-solid ${study.icon}" aria-hidden="true"></i></div>
+      <h3>${escapeHTML(study.title)}</h3>
+      <p>${escapeHTML(study.description)}</p>
+      <div class="tags">${renderTags(study.tags)}</div>
+    </a>`).join("");
+}
+
+function renderExperience() {
+  document.getElementById("experience-list").innerHTML = `
+    <article class="glass-card experience-card">
+      <div class="experience-top">
+        <h3>${escapeHTML(EXPERIENCE.role)}</h3>
+        <a class="company" href="${escapeHTML(EXPERIENCE.companyLink)}" ${externalLinkAttributes}>
+          ${escapeHTML(EXPERIENCE.company)}
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </a>
+      </div>
+      <div class="experience-meta">
+        <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${escapeHTML(EXPERIENCE.location)}</span>
+        <span><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> ${escapeHTML(EXPERIENCE.period)}</span>
+      </div>
+      <ul>${EXPERIENCE.points.map((point) => `<li>${escapeHTML(point)}</li>`).join("")}</ul>
+    </article>`;
+}
+
+function renderBlogPosts() {
+  document.getElementById("blog-list").innerHTML = BLOG_POSTS.map((post) => `
+    <article class="glass-card blog-card">
+      <div class="blog-meta"><i class="fa-brands ${post.icon}" aria-hidden="true"></i> ${escapeHTML(post.date)}</div>
+      <h3><a href="${escapeHTML(post.link)}" ${externalLinkAttributes}>${escapeHTML(post.title)}</a></h3>
+      <p>${escapeHTML(post.description)}</p>
+      <div class="tags">${renderTags(post.tags)}</div>
+      <a class="company" href="${escapeHTML(post.link)}" ${externalLinkAttributes}>
+        Read on ${escapeHTML(post.platform)} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    </article>`).join("");
+}
+
+function renderCertifications() {
+  const profileLink = "https://www.linkedin.com/in/bijay-kumar-yadav-6a2b3b369/";
+  document.getElementById("cert-list").innerHTML = CERTIFICATIONS.map(([name, organization]) => `
+    <a class="glass-card cert-card" href="${profileLink}" ${externalLinkAttributes}>
+      <span><strong>${escapeHTML(name)}</strong><small>${escapeHTML(organization)}</small></span>
+      <span class="year">View</span>
+    </a>`).join("");
+}
+
+function renderEducation() {
+  document.getElementById("education-list").innerHTML = EDUCATION.map((item) => `
+    <a class="glass-card education-card" href="${escapeHTML(item.link)}" ${externalLinkAttributes}>
+      <img src="${localAssetUrl(item.image)}" alt="${escapeHTML(item.institute)}" loading="lazy">
+      <div class="edu-icon"><i class="fa-solid ${item.icon}" aria-hidden="true"></i></div>
+      <h3>${escapeHTML(item.title)}</h3>
+      <div class="institute">${escapeHTML(item.institute)}</div>
+      <div class="meta">${escapeHTML(item.meta)}</div>
+    </a>`).join("");
+}
+
+function renderSocialLinks() {
+  document.getElementById("social-links").innerHTML = SOCIAL_LINKS.map(([icon, href, label]) => `
+    <a href="${escapeHTML(href)}" ${externalLinkAttributes} aria-label="${escapeHTML(label)}">
+      <i class="fa-brands ${icon}" aria-hidden="true"></i>
+    </a>`).join("");
+}
+
+function renderPortfolio() {
+  renderNavigation();
+  renderSectionHeader("skills-header", "fa-microchip", "Expertise", "Core", "skills", "Tools and topics I'm learning as I build a foundation in networking and security.");
+  renderSectionHeader("projects-header", "fa-folder-open", "Selected work", "Projects", "", "Small applications and hands-on experiments from my learning journey.");
+  renderSectionHeader("case-header", "fa-magnifying-glass-chart", "Research", "Case", "studies", "Security incidents and ideas I have explored in more detail.");
+  renderSectionHeader("experience-header", "fa-briefcase", "Career", "Practical", "experience", "What I'm learning through hands-on work with networks and infrastructure.");
+  renderSectionHeader("blog-header", "fa-pen-fancy", "Learning notes", "Writing", " & ideas", "Walkthroughs and notes on networking, Linux, and cybersecurity.");
+  renderSectionHeader("cert-header", "fa-certificate", "Continuous learning", "Courses &", "certificates", "Selected training and learning milestones.");
+  renderSectionHeader("education-header", "fa-graduation-cap", "Academic path", "Education", "", "The studies that support my interest in networks and security.");
+
+  renderSkills();
+  renderProjects();
+  renderCaseStudies();
+  renderExperience();
+  renderBlogPosts();
+  renderCertifications();
+  renderEducation();
+  renderSocialLinks();
+}
+
+function setupNavigation() {
+  const header = document.getElementById("site-header");
+  const menu = document.getElementById("mobile-nav");
+  const toggle = document.getElementById("menu-toggle");
+  const backToTop = document.getElementById("back-to-top");
+
+  const setMenuOpen = (open) => {
+    menu.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+    toggle.innerHTML = `<i class="fa-solid fa-${open ? "xmark" : "bars"}" aria-hidden="true"></i>`;
+  };
+
+  toggle.addEventListener("click", () => {
+    setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
+
+  menu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setMenuOpen(false));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu.classList.contains("open")) {
+      setMenuOpen(false);
+      toggle.focus();
+    }
+  });
+
+  const updateScrollControls = () => {
+    header.classList.toggle("scrolled", window.scrollY > 24);
+    backToTop.classList.toggle("visible", window.scrollY > 500);
+  };
+
+  window.addEventListener("scroll", updateScrollControls, { passive: true });
+  updateScrollControls();
+
+  backToTop.addEventListener("click", () => {
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    window.scrollTo({ top: 0, behavior });
+  });
+}
+
+renderPortfolio();
+setupNavigation();
+document.getElementById("current-year").textContent = String(new Date().getFullYear());
